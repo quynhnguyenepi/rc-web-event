@@ -1,270 +1,415 @@
-
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 <head>
-    <script src="https://optimizely-staging.s3.amazonaws.com/js/4661760009.js"></script>
-    <meta charset='utf-8'>
-    <meta content='IE=edge' http-equiv='X-UA-Compatible'>
-    <meta content='width=device-width, initial-scale=1' name='viewport'>
-    <title>[DEMO] Save the Arctic Fox</title>
-    
-    <link href='https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css' rel='stylesheet'>
-    
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N72KN23HS6"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-N72KN23HS6');
-    </script>
-    
-    <style>
-        body.arctic-fox {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
-            margin: 0;
-            padding: 20px 0;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 30px;
-        }
-        
-        h1 {
-            width: 100%;
-            color: #2c3e50;
-            text-align: center;
-            font-size: 2.5em;
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
-        
-        .banner {
-            width: 100%;
-            height: auto;
-            max-height: 400px;
-            object-fit: cover;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-bottom: 30px;
-        }
-        
-        .main {
-            flex: 2;
-            min-width: 300px;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-        
-        .main p {
-            margin-bottom: 16px;
-            font-size: 16px;
-            line-height: 1.7;
-        }
-        
-        .main strong {
-            color: #2980b9;
-            font-weight: 600;
-        }
-        
-        .sidebar {
-            flex: 1;
-            min-width: 280px;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            height: fit-content;
-        }
-        
-        .sidebar h3 {
-            color: #2c3e50;
-            margin-top: 25px;
-            margin-bottom: 15px;
-            font-size: 1.2em;
-            font-weight: 600;
-        }
-        
-        .sidebar h3:first-child {
-            margin-top: 0;
-        }
-        
-        /* Yellow Donate Button Styling */
-        .button {
-            display: inline-block;
-            padding: 15px 30px;
-            margin: 8px 0;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 600;
-            text-align: center;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        
-        /* Donate Today Button - Yellow */
-        .button:first-of-type {
-            background-color: #f1c40f;
-            color: #2c3e50;
-            box-shadow: 0 4px 6px rgba(241, 196, 15, 0.3);
-        }
-        
-        .button:first-of-type:hover {
-            background-color: #f39c12;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 8px rgba(241, 196, 15, 0.4);
-            color: #2c3e50;
-            text-decoration: none;
-        }
-        
-        /* Learn More Button - Blue */
-        .button:nth-of-type(2) {
-            background-color: #3498db;
-            color: white;
-        }
-        
-        .button:nth-of-type(2):hover {
-            background-color: #2980b9;
-            color: white;
-            text-decoration: none;
-        }
-        
-        .btn {
-            margin: 5px 0;
-            width: 100%;
-        }
-        
-        .form-control {
-            margin-bottom: 15px;
-        }
-        
-        .list-group {
-            margin-top: 15px;
-        }
-        
-        .list-group-item {
-            border: 1px solid #ddd;
-            background-color: #fff;
-        }
-        
-        .list-group-item a {
-            color: #3498db;
-            text-decoration: none;
-        }
-        
-        .list-group-item a:hover {
-            color: #2980b9;
-            text-decoration: underline;
-        }
-        
-        .sidebar p {
-            margin: 10px 0;
-        }
-        
-        .sidebar p a {
-            color: #3498db;
-            text-decoration: none;
-        }
-        
-        .sidebar p a:hover {
-            color: #2980b9;
-            text-decoration: underline;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-                padding: 0 10px;
-            }
-            
-            .main, .sidebar {
-                min-width: auto;
-                width: 100%;
-            }
-            
-            h1 {
-                font-size: 2em;
-            }
-            
-            .main {
-                padding: 20px;
-            }
-            
-            .sidebar {
-                padding: 20px;
-            }
-        }
-    </style>
+  <script src="https://optimizely-staging.s3.amazonaws.com/js/4661760009.js"></script>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <title>[DEMO] Optimizely Web Event Test - Products A/B</title>
+
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f7f9fb;
+      margin: 0;
+      padding: 24px 0;
+    }
+
+    .container {
+      max-width: 1200px;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 700;
+      margin: 10px 0 30px;
+      color: #22313f;
+    }
+
+    .intro-box,
+    .selected-panel,
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .intro-box {
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .intro-box p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .left-col {
+      flex: 1 1 700px;
+    }
+
+    .right-col {
+      flex: 0 0 340px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      padding: 22px;
+      border: 2px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .product-card.active {
+      border-color: #3498db;
+      box-shadow: 0 6px 16px rgba(52,152,219,0.18);
+    }
+
+    .product-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7b8c;
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-size: 28px;
+      font-weight: 700;
+      color: #22313f;
+      margin: 0 0 12px;
+    }
+
+    .product-description {
+      font-size: 15px;
+      color: #5b6773;
+      margin-bottom: 16px;
+      min-height: 48px;
+    }
+
+    .meta-row {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .meta-label {
+      display: inline-block;
+      min-width: 85px;
+      color: #6b7b8c;
+      font-weight: 600;
+    }
+
+    .product-category,
+    .product-price {
+      font-weight: 700;
+      color: #22313f;
+    }
+
+    .select-product {
+      margin-top: 14px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      background: #3498db;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .select-product:hover {
+      background: #2980b9;
+    }
+
+    .selected-panel {
+      padding: 22px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .selected-title {
+      margin: 0 0 16px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #22313f;
+    }
+
+    .selected-state {
+      background: #f5f8fb;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .selected-state .meta-row {
+      margin-bottom: 12px;
+    }
+
+    .selected-state .meta-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .selected-product-name,
+    .selected-product-category,
+    .selected-product-price,
+    .selected-product-id {
+      font-weight: 700;
+      color: #111;
+    }
+
+    .add-to-cart {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 18px;
+      background: #f1c40f;
+      color: #22313f;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .add-to-cart:hover {
+      background: #e2b70d;
+    }
+
+    .add-to-cart[disabled] {
+      background: #d6dce2;
+      color: #7f8c8d;
+      cursor: not-allowed;
+    }
+
+    .status-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: #eef6ff;
+      color: #1f4d7a;
+      font-size: 14px;
+    }
+
+    .small-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #6b7b8c;
+    }
+
+    @media (max-width: 991px) {
+      .right-col {
+        flex: 1 1 100%;
+      }
+
+      .selected-panel {
+        position: static;
+      }
+    }
+  </style>
 </head>
-<body class="arctic-fox">
-    <div class='container'>
-        <h1>Save the Arctic Fox</h1>
-        <img src="https://optimizely.github.io/quynh/arctic-fox-banner.jpg" class="banner" alt="Arctic Fox Banner">
-        <div class="main">
-          <p>1. Currently, there are fewer than 150 snow leopards left in the mountainous regions of Kyrgyzstan and Tajikistan.</p>
-<p>2. To protect these snow leopards, we need to <strong>preserve their natural habitat</strong> and <strong>limit illegal hunting activities.</strong></p>
-<p>3. Your contribution will help provide tracking collars and patrol teams to monitor their movements year-round.</p>
+<body>
+  <div class="container">
+    <h1 class="page-title">Optimizely Product Tag Test</h1>
 
-<p>4. There are now fewer than 300 African penguins in certain coastal colonies of South Africa and Namibia.</p>
-<p>5. To help the African penguins, we should <strong>reduce ocean pollution</strong> and <strong>restore safe nesting grounds.</strong></p>
-<p>6. Your donation will fund beach cleanups and artificial nest creation to support breeding.</p>
-
-<p>7. Less than 500 giant salamanders remain in Japan's rivers due to habitat destruction and pollution.</p>
-<p>8. To save these salamanders, we need to <strong>clean polluted waterways</strong> and <strong>ban harmful fishing practices.</strong></p>
-<p>9. Your support will allow for river restoration projects and community education programs.</p>
-
-<p>10. Only about 100 Kakapo parrots are left in New Zealand, making them one of the rarest birds in the world.</p>
-<p>11. To protect the Kakapo, conservationists must <strong>provide supplemental feeding</strong> and <strong>control invasive predators.</strong></p>
-<p>12. Your contribution will help build predator-proof sanctuaries and ensure the birds have a healthy diet.</p>
-
-<p>13. Today, fewer than 250 Bactrian camels roam the Gobi Desert in Mongolia and China.</p>
-<p>14. To save the Bactrian camel, we need to <strong>protect water sources</strong> and <strong>establish safe migration corridors.</strong></p>
-<p>15. Your donation will support water well construction and community engagement in conservation efforts.</p>
-
-        </div>
-        <div class="sidebar">
-            <a href="#" class="button">Donate Today</a>
-            <a href="#" class="button">Learn More</a>
-            <button class="btn btn-primary">Another Button</button>
-            <input type="submit" value="Submit Form" class="btn btn-success">
-            <p><a href="#">Text Link 1</a></p>
-            <p><a href="#">Text Link 2</a></p>
-            <p><a href="#">Text Link 3</a></p>
-            
-            <h3>Search</h3>
-            <input type="search" placeholder="Search..." class="form-control">
-            
-            <h3>Text Field</h3>
-            <input type="text" placeholder="Enter text here" class="form-control">
-            
-            <h3>Text Area</h3>
-            <textarea class="form-control" rows="3" placeholder="Enter longer text here"></textarea>
-            
-            <h3>Menu</h3>
-            <ul class="list-group">
-                <li class="list-group-item"><a href="#">Menu Item 1</a></li>
-                <li class="list-group-item"><a href="#">Menu Item 2</a></li>
-                <li class="list-group-item"><a href="#">Menu Item 3</a></li>
-            </ul>
-        </div>
+    <div class="intro-box">
+      <p>
+        Demo page for testing Web Experimentation visual tags and click events.
+        First choose a product, then click <strong>Add to Cart</strong>.
+      </p>
     </div>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+
+    <div class="layout">
+      <div class="left-col">
+        <div class="product-grid">
+
+          <div class="product-card" id="product-a-card"
+               data-product-id="A"
+               data-product-name="Product A"
+               data-product-category="Outerwear"
+               data-product-price="120">
+            <div class="product-label">Product A</div>
+            <h2 class="product-name">Product A</h2>
+            <p class="product-description">
+              Lightweight insulated jacket designed for cold weather travel.
+            </p>
+            <div class="meta-row">
+              <span class="meta-label">Category</span>
+              <span class="product-category">Outerwear</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Price</span>
+              <span class="product-price">120</span>
+            </div>
+            <button type="button" class="select-product">Select Product A</button>
+          </div>
+
+          <div class="product-card" id="product-b-card"
+               data-product-id="B"
+               data-product-name="Product B"
+               data-product-category="Footwear"
+               data-product-price="85">
+            <div class="product-label">Product B</div>
+            <h2 class="product-name">Product B</h2>
+            <p class="product-description">
+              Durable trail shoes made for all-terrain outdoor activities.
+            </p>
+            <div class="meta-row">
+              <span class="meta-label">Category</span>
+              <span class="product-category">Footwear</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Price</span>
+              <span class="product-price">85</span>
+            </div>
+            <button type="button" class="select-product">Select Product B</button>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="selected-panel">
+          <h3 class="selected-title">Selected Product</h3>
+
+          <div class="selected-state">
+            <div class="meta-row">
+              <span class="meta-label">Product ID</span>
+              <span class="selected-product-id">None</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Name</span>
+              <span class="selected-product-name">No product selected</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Category</span>
+              <span class="selected-product-category">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Price</span>
+              <span class="selected-product-price">-</span>
+            </div>
+          </div>
+
+          <button type="button" class="add-to-cart" disabled>
+            Add to Cart
+          </button>
+
+          <div class="status-box" id="cart-status">
+            Waiting for product selection...
+          </div>
+
+          <div class="small-note">
+            Recommended Optimizely setup:
+            click event on <code>.add-to-cart</code>,
+            visual tags on
+            <code>.selected-product-name</code>,
+            <code>.selected-product-category</code>,
+            <code>.selected-product-price</code>,
+            and optionally <code>.selected-product-id</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var selected = {
+        id: null,
+        name: null,
+        category: null,
+        price: null
+      };
+
+      var cards = document.querySelectorAll('.product-card');
+      var selectButtons = document.querySelectorAll('.select-product');
+      var addToCartButton = document.querySelector('.add-to-cart');
+
+      var selectedIdEl = document.querySelector('.selected-product-id');
+      var selectedNameEl = document.querySelector('.selected-product-name');
+      var selectedCategoryEl = document.querySelector('.selected-product-category');
+      var selectedPriceEl = document.querySelector('.selected-product-price');
+      var cartStatusEl = document.getElementById('cart-status');
+
+      function clearActiveCards() {
+        cards.forEach(function (card) {
+          card.classList.remove('active');
+        });
+      }
+
+      function updateSelectedUI() {
+        selectedIdEl.textContent = selected.id || 'None';
+        selectedNameEl.textContent = selected.name || 'No product selected';
+        selectedCategoryEl.textContent = selected.category || '-';
+        selectedPriceEl.textContent = selected.price || '-';
+
+        if (selected.id) {
+          addToCartButton.disabled = false;
+          addToCartButton.textContent = 'Add ' + selected.name + ' to Cart';
+          cartStatusEl.textContent = 'Selected ' + selected.name + '. Ready to add to cart.';
+        } else {
+          addToCartButton.disabled = true;
+          addToCartButton.textContent = 'Add to Cart';
+          cartStatusEl.textContent = 'Waiting for product selection...';
+        }
+      }
+
+      selectButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var card = this.closest('.product-card');
+          clearActiveCards();
+          card.classList.add('active');
+
+          selected.id = card.getAttribute('data-product-id');
+          selected.name = card.getAttribute('data-product-name');
+          selected.category = card.getAttribute('data-product-category');
+          selected.price = card.getAttribute('data-product-price');
+
+          updateSelectedUI();
+        });
+      });
+
+      addToCartButton.addEventListener('click', function () {
+        if (!selected.id) return;
+
+        cartStatusEl.textContent =
+          'Added ' + selected.name +
+          ' | Category: ' + selected.category +
+          ' | Price: ' + selected.price +
+          ' to cart.';
+
+        window.__lastOptimizelyCartAction = {
+          eventName: 'add_to_cart',
+          productId: selected.id,
+          productName: selected.name,
+          category: selected.category,
+          price: selected.price,
+          timestamp: Date.now()
+        };
+
+        console.log('Add to Cart clicked:', window.__lastOptimizelyCartAction);
+      });
+
+      updateSelectedUI();
+    })();
+  </script>
 </body>
 </html>
-
-
